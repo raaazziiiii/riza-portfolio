@@ -10,6 +10,7 @@ import Lightbox from './components/Lightbox.jsx';
 import useGlassLight from './hooks/useGlassLight.js';
 import { PORTFOLIO_PROJECTS, SECTION_IMAGES, VIRTUAL_TOURS } from '../../shared/portfolio-content.mjs';
 
+const API = import.meta.env.PROD ? 'https://riza-portfolio.onrender.com' : '';
 const SECTIONS = [
   {
     key: 'commercial',
@@ -51,7 +52,7 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    fetch('/api/profile')
+    fetch(`${API}/api/profile`)
       .then(async (p) => {
         if (!p.ok) throw new Error('bad response');
         setProfile(await p.json());
