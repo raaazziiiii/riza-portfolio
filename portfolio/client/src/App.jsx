@@ -1,0 +1,117 @@
+import { useEffect, useMemo, useState } from 'react';
+import Nav from './components/Nav.jsx';
+import Cover from './components/Cover.jsx';
+import Intro from './components/Intro.jsx';
+import Profile from './components/Profile.jsx';
+import SectionIntro from './components/SectionIntro.jsx';
+import ProjectSlide from './components/ProjectSlide.jsx';
+import VirtualToursSection from './components/VirtualToursSection.jsx';
+import Lightbox from './components/Lightbox.jsx';
+import useGlassLight from './hooks/useGlassLight.js';
+import { PORTFOLIO_PROJECTS, SECTION_IMAGES, VIRTUAL_TOURS } from '../../shared/portfolio-content.mjs';
+
+const SECTIONS = [
+  {
+    key: 'commercial',
+    title: 'Selected Commercial Projects',
+    contentsLabel: 'Commercial projects',
+    pageNumber: '3',
+    image: SECTION_IMAGES.commercial,
+    blurb: ''
+  },
+  {
+    key: 'residential',
+    title: 'Residential Projects',
+    contentsLabel: 'Residential projects',
+    pageNumber: '17',
+    image: SECTION_IMAGES.residential,
+    blurb:
+      'A curated selection of 3D renderings that highlight the art of interior design through immersive, realistic visuals. This portfolio captures the essence of thoughtful design, blending aesthetics and functionality to bring unique spaces to life.'
+  },
+  {
+    key: 'exterior',
+    title: 'Exterior Design',
+    contentsLabel: 'Exterior design',
+    pageNumber: '35',
+    image: SECTION_IMAGES.exterior,
+    blurb: ''
+  }
+];
+
+export default function App() {
+  useGlassLight();
+  const [profile, setProfile] = useState(null);
+  const [error, setError] = useState('');
+  const [box, setBox] = useState(null); // { items, index }
+  const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'light');
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('portfolio-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    fetch('/api/profile')
+      .then(async (p) => {
+        if (!p.ok) throw new Error('bad response');
+        setProfile(await p.json());
+      })
+      .catch(() => setError('Could not load the portfolio profile. Is the server running and the database available?'));
+  }, []);
+
+  const sections = useMemo(
+    () =>
+      SECTIONS.map((s) => ({
+        ...s,
+        projects: PORTFOLIO_PROJECTS.filter((p) => p.category === s.key).sort((a, b) => a.order - b.order)
+      })).filter((s) => s.projects.length),
+    []
+  );
+
+  if (error) return <p className="status">{error}</p>;
+  if (!profile) return <p className="status">Loading…</p>;
+
+  return (
+    <>
+      <Nav
+        name={profile.name}
+        theme={theme}
+        onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+      />
+      <Cover name={profile.name} title={profile.title} />
+      <Intro theme={theme} />
+      <main>
+        <Profile
+          profile={profile}
+          sections={[
+            ...sections.map((s) => ({ ...s, count: s.projects.length })),
+            { key: 'virtual-tours', contentsLabel: '360° Virtual Tours', count: VIRTUAL_TOURS.length, countLabel: 'tours' }
+          ]}
+        />
+        {sections.map((s) => (
+          <div key={s.key}>
+            <SectionIntro section={s} projects={s.projects} />
+            {s.projects.map((p) => (
+              <ProjectSlide
+                key={p.slug}
+                project={p}
+                number={String(p.pageNumber)}
+                onOpen={(items, index) => setBox({ items, index })}
+              />
+            ))}
+          </div>
+        ))}
+        <VirtualToursSection tours={VIRTUAL_TOURS} />
+      </main>
+      <footer className="footer">
+        <p>{profile.name} · {profile.title}</p>
+        <p>
+          <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a> · {profile.contact.whatsapp} · {profile.contact.location}
+        </p>
+      </footer>
+      {box && (
+        <Lightbox items={box.items} index={box.index} onClose={() => setBox(null)} onChange={(index) => setBox({ ...box, index })} />
+      )}
+    </>
+  );
+}
