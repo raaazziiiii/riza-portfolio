@@ -1,4 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import IntroArt from './IntroArt.jsx';
 
 const ONCE_PER_SESSION = false;
 const EASE = 'cubic-bezier(.76, 0, .24, 1)';
@@ -13,6 +15,8 @@ function resetFloorPlanAnimation() {
 }
 
 export default function Intro({ theme }) {
+  const [showArt, setShowArt] = useState(false);
+
   useEffect(() => {
     resetFloorPlanAnimation();
     const target = document.querySelector('[data-intro-target]');
@@ -24,7 +28,7 @@ export default function Intro({ theme }) {
     }
     if (ONCE_PER_SESSION && sessionStorage.getItem('intro-seen')) return;
 
-    const backgroundColor = theme === 'dark' ? '#2B1A1C' : '#F2E6D0';
+    const backgroundColor = theme === 'dark' ? '#2b1a1c' : '#efe8dc';
     const nameColor = theme === 'dark' ? '#F2E6D0' : '#5A1E2D';
     const html = document.documentElement;
     const timers = [];
@@ -38,25 +42,8 @@ export default function Intro({ theme }) {
 
     const fly = document.createElement('div');
     fly.className = 'intro-name';
-    const pendant = document.createElement('div');
-    pendant.className = 'intro-pendant';
-    pendant.setAttribute('aria-hidden', 'true');
-    pendant.innerHTML = `
-      <svg viewBox="0 0 180 230" role="presentation">
-        <defs>
-          <linearGradient id="pendant-glow" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="currentColor" stop-opacity=".2" />
-            <stop offset="1" stop-color="currentColor" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <path class="intro-pendant__beam" d="M66 119 L114 119 L157 220 L23 220 Z" />
-        <path class="intro-pendant__cord" d="M90 0 V91" />
-        <path class="intro-pendant__shade" d="M55 91 Q90 70 125 91 L139 119 Q90 137 41 119 Z" />
-        <path class="intro-pendant__rim" d="M41 119 Q90 137 139 119" />
-        <circle class="intro-pendant__bulb" cx="90" cy="127" r="4" />
-      </svg>
-    `;
-    document.body.append(overlay, pendant, fly);
+    setShowArt(true);
+    document.body.append(overlay, fly);
     html.classList.add('intro-active');
     window.scrollTo(0, 0);
 
@@ -68,8 +55,8 @@ export default function Intro({ theme }) {
       html.classList.remove('intro-active');
       if (revealFloorPlan) html.classList.add('floor-plan-reveal');
       target.classList.remove('intro-target-hidden');
+      setShowArt(false);
       overlay.remove();
-      pendant.remove();
       fly.remove();
       if (ONCE_PER_SESSION) sessionStorage.setItem('intro-seen', '1');
     };
@@ -84,17 +71,17 @@ export default function Intro({ theme }) {
 
     const run = async () => {
       if (document.fonts?.ready) await document.fonts.ready;
-      await document.fonts.load('400 24px Chango');
+      await document.fonts.load('400 24px "Poiret One"');
       if (cancelled || closed) return;
 
       const targetStyle = getComputedStyle(target);
       const text = target.textContent.trim();
       Object.assign(fly.style, {
-        fontFamily: "'Chango', sans-serif",
-        fontSize: '24px',
+        fontFamily: "'Poiret One', cursive",
+        fontSize: targetStyle.fontSize,
         fontStyle: 'normal',
         fontWeight: '400',
-        letterSpacing: '0.01em',
+        letterSpacing: '0.08em',
         textTransform: 'none',
         lineHeight: '1.12',
         color: nameColor
@@ -135,23 +122,8 @@ export default function Intro({ theme }) {
       fly.style.transform = zoomTransform;
       target.classList.add('intro-target-hidden');
 
-      pendant.animate(
-        [
-          { transform: 'translateX(-50%) translateY(-115px)', opacity: 0 },
-          { transform: 'translateX(-50%) translateY(0)', opacity: 1 }
-        ],
-        { duration: 950, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
-      );
-
       const move = () => {
         const duration = 1150;
-        pendant.animate(
-          [
-            { transform: 'translateX(-50%) translateY(0)', opacity: 1 },
-            { transform: 'translateX(-50%) translateY(-145px)', opacity: 0 }
-          ],
-          { duration: 720, easing: 'cubic-bezier(.76, 0, .24, 1)', fill: 'forwards' }
-        );
         fly.animate(
           [
             { transform: fitTransform, color: nameColor },
@@ -168,8 +140,10 @@ export default function Intro({ theme }) {
           const eased = progress < 0.5
             ? 4 * progress * progress * progress
             : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-          overlay.style.setProperty('--r', `${eased * maxRadius}px`);
-          if (progress < 1) raf = requestAnimationFrame(step);
+            const revealRadius = `${eased * maxRadius}px`;
+            overlay.style.setProperty('--r', revealRadius);
+            document.querySelector('.ia')?.style.setProperty('--r', revealRadius);
+            if (progress < 1) raf = requestAnimationFrame(step);
         };
         raf = requestAnimationFrame(step);
         timers.push(setTimeout(close, duration + 60));
@@ -194,5 +168,5 @@ export default function Intro({ theme }) {
     };
   }, [theme]);
 
-  return null;
+  return showArt ? createPortal(<IntroArt theme={theme} />, document.body) : null;
 }

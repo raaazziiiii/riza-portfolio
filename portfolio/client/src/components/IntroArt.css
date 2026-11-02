@@ -1,0 +1,70 @@
+.ia {
+  --ia-bg: #efe8dc;
+  --ia-fill: #ddd0bd;
+  --ia-line: #b08a52;
+  position: fixed;
+  z-index: 9998;
+  inset: 0;
+  --r: 0px;
+  overflow: hidden;
+  background: var(--ia-bg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
+}
+
+.ia--dark {
+  --ia-bg: #2b1a1c;
+  --ia-fill: #3d2628;
+  --ia-line: #d9bf85;
+}
+
+.ia svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ia-fill {
+  fill: var(--ia-fill);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ia-fade .35s ease forwards, ia-breathe 9s ease-in-out .55s infinite;
+}
+
+.ia-ring {
+  fill: none;
+  stroke: var(--ia-line);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ia-draw 1.15s cubic-bezier(.65, 0, .35, 1) forwards,
+    ia-drift 12s ease-in-out 1.25s infinite alternate;
+}
+
+.ia-line {
+  stroke: var(--ia-line);
+  stroke-width: 2;
+  opacity: .7;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ia-draw .8s ease forwards;
+}
+
+@keyframes ia-fade { to { opacity: 1; } }
+@keyframes ia-draw { to { stroke-dashoffset: 0; } }
+@keyframes ia-breathe { 50% { transform: scale(1.04); } }
+@keyframes ia-drift { to { translate: 16px -12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-fill,
+  .ia-ring,
+  .ia-line { animation: none; }
+  .ia-fill { opacity: 1; }
+  .ia-ring,
+  .ia-line { stroke-dashoffset: 0; }
+}
