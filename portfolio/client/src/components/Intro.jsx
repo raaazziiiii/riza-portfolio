@@ -29,7 +29,7 @@ export default function Intro({ theme }) {
     if (ONCE_PER_SESSION && sessionStorage.getItem('intro-seen')) return;
 
     const backgroundColor = theme === 'dark' ? '#2b1a1c' : '#efe8dc';
-    const nameColor = theme === 'dark' ? '#F2E6D0' : '#5A1E2D';
+    const introNameColor = theme === 'dark' ? '#F2E6D0' : '#5A1E2D';
     const html = document.documentElement;
     const timers = [];
     let raf = 0;
@@ -84,7 +84,7 @@ export default function Intro({ theme }) {
         letterSpacing: '0.08em',
         textTransform: 'none',
         lineHeight: '1.12',
-        color: nameColor
+        color: introNameColor
       });
 
       const letters = [...text].map((character) => {
@@ -126,7 +126,7 @@ export default function Intro({ theme }) {
         const duration = 1150;
         fly.animate(
           [
-            { transform: fitTransform, color: nameColor },
+            { transform: fitTransform, color: introNameColor },
             { transform: endTransform, color: targetStyle.color }
           ],
           { duration, easing: EASE, fill: 'forwards' }
