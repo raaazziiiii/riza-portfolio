@@ -10,6 +10,22 @@ const sceneGallerySchema = new mongoose.Schema(
   { _id: false }
 );
 
+const renderGroupSchema = new mongoose.Schema(
+  { title: String, renders: [String] },
+  { _id: false }
+);
+
+const designSetSchema = new mongoose.Schema(
+  {
+    title: String,
+    pageNumber: Number,
+    renders: [String],
+    drawings: [drawingSchema],
+    renderGroups: [renderGroupSchema]
+  },
+  { _id: false }
+);
+
 const projectSchema = new mongoose.Schema(
   {
     slug: { type: String, required: true, unique: true },
@@ -24,6 +40,7 @@ const projectSchema = new mongoose.Schema(
     drawings: [drawingSchema],
     scenes: [drawingSchema],
     sceneGallery: sceneGallerySchema,
+    designSets: [designSetSchema],
     // Paste a Kuula (or any 360) share link here later and a "360 Tour" tab appears automatically
     tour360Url: { type: String, default: '' }
   },

@@ -2,11 +2,16 @@ import { useState } from 'react';
 import Img from './Img.jsx';
 import { Rule } from './Profile.jsx';
 
-export default function ProjectSlide({ project, number, onOpen }) {
-  const [isExpanded, setIsExpanded] = useState(false);
+const RESIDENTIAL_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
+export default function ProjectSlide({ project, number, onOpen, isExpanded, onToggle }) {
   const [isSceneGalleryOpen, setIsSceneGalleryOpen] = useState(false);
+  const romanNumeral = project.category === 'residential'
+    ? RESIDENTIAL_NUMERALS[project.order - 1]
+    : null;
   const renderItems = (project.renders || []).map((src) => ({ src, label: '' }));
   const drawingItems = project.drawings || [];
+  const designSets = project.designSets || [];
   const sceneItems = project.scenes || [];
   const sceneGallery = project.sceneGallery || {
     eyebrow: 'Landscape study · Oman',
@@ -17,38 +22,48 @@ export default function ProjectSlide({ project, number, onOpen }) {
   return (
     <article className="project-entry" id={project.slug}>
       <button
-        className="project-card glass"
+        className={`project-card glass${romanNumeral ? ' project-card--residential' : ''}`}
         type="button"
         aria-expanded={isExpanded}
         aria-controls={`${project.slug}-details`}
-        onClick={() => setIsExpanded((expanded) => !expanded)}
+        onClick={onToggle}
       >
+        {romanNumeral && <span className="project-card__numeral">{romanNumeral}</span>}
         <span className="project-card__copy">
           <span className="project-card__title">{project.title}</span>
           <span className="project-card__location">{project.location}</span>
         </span>
-        <span className="project-card__number">{number}</span>
+        {number != null && <span className="project-card__number">{number}</span>}
         <span className="project-card__toggle" aria-hidden="true">{isExpanded ? '−' : '+'}</span>
       </button>
 
-      {isExpanded && (
-        <div className={`project-expanded glass${sceneItems.length ? ' project-expanded--scenes' : ''}`} id={`${project.slug}-details`}>
+      <div
+        className={`project-details${isExpanded ? ' project-details--expanded' : ''}`}
+        id={`${project.slug}-details`}
+        aria-hidden={!isExpanded}
+      >
+        <div className="project-details__inner">
+        <div className={`project-expanded glass${sceneItems.length ? ' project-expanded--scenes' : ''}${designSets.length ? ' project-expanded--design-sets' : ''}`}>
           <div className="band">
             <div>
-              <h2 className="band__title">{project.title}</h2>
+              <h2 className="band__title">
+                {project.title}{romanNumeral ? ` ${romanNumeral}` : ''}
+              </h2>
               <p className="band__sub">{project.location}</p>
             </div>
-            <span className="band__number">{number}</span>
+            {number != null && <span className="band__number">{number}</span>}
           </div>
 
           <div className="slide__body project">
             <aside className="project__side">
-              <Img
-                src={project.hero}
-                alt={`${project.title}, ${project.location}`}
-                className="project__hero"
-                onClick={() => onOpen([{ src: project.hero, label: project.title }], 0)}
-              />
+              {project.hero && (
+                <Img
+                  src={project.hero}
+                  alt={`${project.title}, ${project.location}`}
+                  className="project__hero"
+                  onClick={() => onOpen([{ src: project.hero, label: project.title }], 0)}
+                />
+              )}
               {project.description && (
                 <>
                   <Rule />
@@ -127,6 +142,60 @@ export default function ProjectSlide({ project, number, onOpen }) {
             )}
 
             <div className="project__main">
+              {designSets.map((set) => {
+                const renderGroups = set.renderGroups || (
+                  set.renders.length > 0
+                    ? [{ title: '3D renders', renders: set.renders }]
+                    : []
+                );
+                return (
+                  <section className="exterior-design-set" key={set.title}>
+                    <h3 className="h-underline h-small">
+                      {set.title}
+                      {set.pageNumber && <span className="exterior-design-set__page">Page {set.pageNumber}</span>}
+                    </h3>
+                    <div className="exterior-design-set__groups">
+                      {renderGroups.map((group) => {
+                        const groupItems = group.renders.map((src) => ({ src, label: group.title }));
+                        return (
+                          <section className="project__group" key={group.title}>
+                            <h4 className="h-underline h-small">{group.title}</h4>
+                            <div className="grid grid--renders">
+                              {groupItems.map((item, index) => (
+                                <figure className="glass" key={item.src}>
+                                  <Img
+                                    src={item.src}
+                                    alt={`${set.title}: ${group.title} ${index + 1}`}
+                                    onClick={() => onOpen(groupItems, index)}
+                                  />
+                                </figure>
+                              ))}
+                            </div>
+                          </section>
+                        );
+                      })}
+                      {set.drawings.length > 0 && (
+                        <section className="project__group">
+                          <h4 className="h-underline h-small">Plans and drawings</h4>
+                          <div className="grid grid--drawings">
+                            {set.drawings.map((item, index) => (
+                              <figure className="glass" key={item.src}>
+                                <Img
+                                  src={item.src}
+                                  alt={`${set.title} ${item.label}`}
+                                  onClick={() => onOpen(set.drawings, index)}
+                                />
+                                <figcaption>{item.label}</figcaption>
+                              </figure>
+                            ))}
+                          </div>
+                        </section>
+                      )}
+                    </div>
+                  </section>
+                );
+              })}
+
               {renderItems.length > 0 && (
                 <section className="project__group">
                   <h3 className="h-underline h-small">3D renders</h3>
@@ -170,7 +239,8 @@ export default function ProjectSlide({ project, number, onOpen }) {
 
           </div>
         </div>
-      )}
+        </div>
+      </div>
     </article>
   );
 }

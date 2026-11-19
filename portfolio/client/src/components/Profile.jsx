@@ -15,7 +15,6 @@ export default function Profile({ profile, sections }) {
               {sections.map((s) => (
                 <li key={s.key}>
                   <a href={`#${s.key}`}>{s.contentsLabel}</a>
-                  <span>{s.count} {s.countLabel || (s.count === 1 ? 'project' : 'projects')}</span>
                 </li>
               ))}
             </ol>
@@ -26,7 +25,6 @@ export default function Profile({ profile, sections }) {
             <Rule />
           </div>
         </div>
-        <Dots />
       </section>
 
       {/* Personal information (like page 2) */}
@@ -84,8 +82,4 @@ export default function Profile({ profile, sections }) {
 
 export function Rule() {
   return <div className="rule" aria-hidden="true" />;
-}
-
-export function Dots() {
-  return <div className="dots" aria-hidden="true" />;
 }

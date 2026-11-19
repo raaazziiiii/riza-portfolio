@@ -4,9 +4,9 @@ import { createPortal } from 'react-dom';
 const links = [
   ['profile', 'Profile'],
   ['commercial', 'Commercial'],
+  ['virtual-tours', '360° Tours'],
   ['residential', 'Residential'],
   ['exterior', 'Exterior'],
-  ['virtual-tours', '360° Tours'],
   ['contact', 'Contact']
 ];
 

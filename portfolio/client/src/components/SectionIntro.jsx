@@ -1,8 +1,8 @@
 import Img from './Img.jsx';
-import { Dots } from './Profile.jsx';
+import DecorativeIllustration from './DecorativeIllustration.jsx';
 
 // The "Selected Commercial Projects" style divider slide
-export default function SectionIntro({ section, projects }) {
+export default function SectionIntro({ section, projects, onOpenProject }) {
   return (
     <section className="slide slide--paper glass" id={section.key}>
       <div className="band">
@@ -10,19 +10,19 @@ export default function SectionIntro({ section, projects }) {
         <span className="band__number">{section.pageNumber}</span>
       </div>
       <div className="slide__body intro">
-        <div>
+        <div className="intro__projects">
           {section.blurb && <p className="intro__blurb">{section.blurb}</p>}
           <ol className="intro__list">
             {projects.map((p) => (
               <li key={p.slug}>
-                <a href={`#${p.slug}`}>
+                <a href={`#${p.slug}`} onClick={() => onOpenProject(p.slug)}>
                   <span className="intro__name">{p.title}</span>
                   <span className="intro__place">{p.location}</span>
                 </a>
               </li>
             ))}
           </ol>
-          <Dots />
+          <DecorativeIllustration type={section.key === 'exterior' ? 'plant' : 'lamp'} />
         </div>
         <Img src={section.image} alt={section.title} className="intro__image" />
       </div>

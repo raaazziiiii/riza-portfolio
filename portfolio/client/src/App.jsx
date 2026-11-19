@@ -9,6 +9,7 @@ import VirtualToursSection from './components/VirtualToursSection.jsx';
 import Lightbox from './components/Lightbox.jsx';
 import useGlassLight from './hooks/useGlassLight.js';
 import { PORTFOLIO_PROJECTS, SECTION_IMAGES, VIRTUAL_TOURS } from '../../shared/portfolio-content.mjs';
+import { applyProfileUpdates } from '../../shared/profile-updates.mjs';
 
 const API = import.meta.env.PROD ? 'https://riza-portfolio.onrender.com' : '';
 const SECTIONS = [
@@ -44,6 +45,7 @@ export default function App() {
   const [profile, setProfile] = useState(null);
   const [error, setError] = useState('');
   const [box, setBox] = useState(null); // { items, index }
+  const [expandedProjects, setExpandedProjects] = useState(() => new Set());
   const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'light');
 
   useEffect(() => {
@@ -55,7 +57,7 @@ export default function App() {
     fetch(`${API}/api/profile`)
       .then(async (p) => {
         if (!p.ok) throw new Error('bad response');
-        setProfile(await p.json());
+        setProfile(applyProfileUpdates(await p.json()));
       })
       .catch(() => setError('Could not load the portfolio profile. Is the server running and the database available?'));
   }, []);
@@ -82,27 +84,40 @@ export default function App() {
       <Cover name={profile.name} title={profile.title} />
       <Intro theme={theme} />
       <main>
-        <Profile
-          profile={profile}
-          sections={[
-            ...sections.map((s) => ({ ...s, count: s.projects.length })),
-            { key: 'virtual-tours', contentsLabel: '360° Virtual Tours', count: VIRTUAL_TOURS.length, countLabel: 'tours' }
-          ]}
-        />
+        <Profile profile={profile} sections={sections.flatMap((section) => (
+          section.key === 'commercial'
+            ? [section, { key: 'virtual-tours', contentsLabel: '360° Virtual Tours' }]
+            : [section]
+        ))} />
         {sections.map((s) => (
           <div key={s.key}>
-            <SectionIntro section={s} projects={s.projects} />
+            <SectionIntro
+              section={s}
+              projects={s.projects}
+              onOpenProject={(slug) => {
+                setExpandedProjects((current) => new Set(current).add(slug));
+              }}
+            />
             {s.projects.map((p) => (
               <ProjectSlide
                 key={p.slug}
                 project={p}
-                number={String(p.pageNumber)}
+                number={p.pageNumber}
+                isExpanded={expandedProjects.has(p.slug)}
+                onToggle={() => {
+                  setExpandedProjects((current) => {
+                    const next = new Set(current);
+                    if (next.has(p.slug)) next.delete(p.slug);
+                    else next.add(p.slug);
+                    return next;
+                  });
+                }}
                 onOpen={(items, index) => setBox({ items, index })}
               />
             ))}
+            {s.key === 'commercial' && <VirtualToursSection tours={VIRTUAL_TOURS} />}
           </div>
         ))}
-        <VirtualToursSection tours={VIRTUAL_TOURS} />
       </main>
       <footer className="footer">
         <p>{profile.name} · {profile.title}</p>

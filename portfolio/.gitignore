@@ -1,3 +1,7 @@
 node_modules
 dist
 .env
+/client/source-assets/additional-portfolio/
+/client/source-assets/scene-two/
+/client/source-assets/al-shati-plaza/
+/client/source-assets/fun-zone/

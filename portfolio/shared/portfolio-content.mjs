@@ -17,6 +17,8 @@ const supplementalNames = [
 const supplemental = (number) =>
   `/images/Blue Minimalist Business Pitch Deck Presentation - 2026-11-01T${supplementalNames[number - 1]}.png`;
 
+const additionalPortfolioImage = (name) => `/images/additional-portfolio/${name}.webp`;
+
 const conceptSceneNames = [
   'Scene 1_1 copy.png',
   'Scene 2_2 copy.png',
@@ -62,6 +64,15 @@ const uCapitalScenes = uCapitalSceneLabels.map((label, index) => ({
   src: `/images/u-capital/u-capital-${String(index + 1).padStart(2, '0')}.webp`,
   label
 }));
+const bimmahSceneNames = [
+  'Scene 4_1', 'Scene 9_2', 'Scene 12_1', 'Scene 16', 'Scene 20_1',
+  'Scene 26_1', 'Scene 31_1', 'Scene 37', 'Scene 42', 'Scene 48'
+];
+const bimmahScenes = bimmahSceneNames.map((name) => ({
+  src: `/images/scene-two/${name.toLowerCase().replace(/ /g, '-').replace(/_/g, '-')}.webp`,
+  label: name.replace(/_/g, ' · ')
+}));
+const funZoneRenders = ['fun-zone-02', 'fun-zone-03'].map((name) => `/images/fun-zone/${name}.webp`);
 
 const imageList = (numbers, getAsset = asset) => numbers.map(getAsset);
 const drawings = (items, getAsset = asset) =>
@@ -240,6 +251,35 @@ export const PORTFOLIO_PROJECTS = [
     drawings: []
   },
   {
+    slug: 'al-shati-plaza',
+    category: 'commercial',
+    order: 7,
+    title: 'Al Shati Plaza',
+    location: 'Ajman, UAE',
+    description:
+      'Al Shati Plaza brings retail, hospitality, and workplace spaces together in a contemporary commercial destination. A refined stone facade, generous glazing, and warm illuminated canopies give the building a welcoming street presence, while the interior corridor carries the same calm palette and considered detailing throughout.',
+    hero: '/images/al-shati-plaza/exterior-03.webp',
+    renders: [
+      '/images/al-shati-plaza/exterior-01.webp',
+      '/images/al-shati-plaza/exterior-02.webp',
+      '/images/al-shati-plaza/exterior-04.webp',
+      '/images/al-shati-plaza/corridor.webp'
+    ],
+    drawings: []
+  },
+  {
+    slug: 'fun-zone-marsa-ajman',
+    category: 'commercial',
+    order: 8,
+    title: 'Fun Zone',
+    location: 'Marsa Ajman',
+    description:
+      'Designed as a lively family destination at Marsa Ajman, Fun Zone combines arcade and virtual-reality experiences with outdoor rides and gathering spaces. Bright colors and distinctive lighting create an energetic atmosphere after dark, while clear paths and an open layout make the attractions easy to explore.',
+    hero: '/images/fun-zone/fun-zone-01.webp',
+    renders: funZoneRenders,
+    drawings: []
+  },
+  {
     slug: 'residential-bahrain',
     category: 'residential',
     order: 1,
@@ -286,8 +326,8 @@ export const PORTFOLIO_PROJECTS = [
     location: 'Bahrain',
     description:
       'This interior design features a serene blend of white and beige tones, creating a clean and timeless backdrop. The neutral palette is complemented by a pop of green or blue, adding a refreshing touch of color and vibrancy. The combination of soft hues with bold accents brings balance, creating a space that is both calming and dynamic.',
-    hero: supplemental(1),
-    renders: imageList([2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], supplemental),
+    hero: supplemental(8),
+    renders: imageList([2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14], supplemental),
     drawings: numberedDrawings([4, 5], ['Ground floor plan', 'First floor plan'], supplemental)
   },
   {
@@ -300,8 +340,41 @@ export const PORTFOLIO_PROJECTS = [
     description:
       'Neoclassical interior design blends timeless elegance with modern sophistication, featuring grand architectural details, refined symmetry, and luxurious materials. Warm lighting enhances the ambiance, casting a soft glow on intricate moldings, rich textures, and classic furnishings. This fusion of classical charm and contemporary comfort creates an inviting, opulent space with a cozy yet regal atmosphere.',
     hero: supplemental(20),
-    renders: imageList([21, 22, 23, 24, 25, 26, 27, 28], supplemental),
+    renders: imageList([15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28], supplemental),
     drawings: []
+  },
+  {
+    slug: 'sarooj-oasis',
+    category: 'residential',
+    order: 6,
+    title: 'Sarooj Oasis',
+    location: 'Residential Development',
+    description:
+      'Sarooj Oasis is a residential development organized around a connected landscape of homes, pedestrian routes, and shared outdoor spaces. Aerial views reveal the masterplan, while the building and villa scenes show how contemporary architecture, planted areas, and welcoming public spaces come together across the community.',
+    hero: additionalPortfolioImage('bird-view-02'),
+    renders: [],
+    drawings: [],
+    designSets: [
+      {
+        title: 'Project Gallery',
+        renders: [],
+        drawings: [],
+        renderGroups: [
+          {
+            title: 'Bird’s-eye views',
+            renders: ['bird-view-02', 'bird-view-04'].map(additionalPortfolioImage)
+          },
+          {
+            title: 'Buildings and landscape',
+            renders: ['buildings-02', 'landscape-05'].map(additionalPortfolioImage)
+          },
+          {
+            title: 'Villa renders',
+            renders: ['villa-01', 'villa-02', 'villa-03', 'villa-04', 'villa-05'].map(additionalPortfolioImage)
+          }
+        ]
+      }
+    ]
   },
   {
     slug: 'concept-design-oman',
@@ -313,8 +386,11 @@ export const PORTFOLIO_PROJECTS = [
     description:
       "Set on a scenic hillside in Salalah, this resort concept blends modern architecture with the natural landscape. The design features a tiered hotel with infinity pools, private villas with panoramic views, and a cluster of stylish camping domes. Key amenities include multiple swimming pools, landscaped gardens, a kids' play area, sports courts, and open-air cafés. Thoughtfully planned pathways and green zones ensure a seamless connection between built spaces and nature, creating a calm and luxurious retreat.",
     hero: supplemental(29),
-    renders: imageList([30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41], supplemental),
-    scenes: conceptScenes,
+    renders: imageList([30, 31, 32, 33, 34, 35, 36, 37, 38, 39], supplemental),
+    scenes: [
+      ...conceptScenes,
+      { src: additionalPortfolioImage('scene-41'), label: 'Scene 41' }
+    ],
     drawings: []
   },
   {
@@ -326,24 +402,53 @@ export const PORTFOLIO_PROJECTS = [
     location: 'Bahrain',
     description:
       'Modern classic exterior design - A refined residential design blending contemporary and classical elements. The facade features a mix of white surfaces, exposed brick and elegant arched windows, creating a timeless yet modern aesthetic. Greenery and subtle architectural details enhance the home’s sophistication and charm.',
-    hero: supplemental(45),
-    renders: imageList([49, 52], supplemental),
-    drawings: numberedDrawings(
-      [42, 43, 44, 46, 47, 48, 50, 51, 53, 54, 55],
-      [
-        'Ground floor plan',
-        'First floor plan',
-        'Roof plan',
-        'Ground floor plan',
-        'First floor plan',
-        'Elevation',
-        'Ground floor plan',
-        'Roof plan',
-        'Ground floor plan',
-        'First floor plan',
-        'Roof plan'
-      ],
-      supplemental
-    )
-  }
+    hero: null,
+    renders: [],
+    drawings: [],
+    designSets: [
+      {
+        title: 'Villa I',
+        pageNumber: 36,
+        renders: imageList([40, 41], supplemental),
+        drawings: numberedDrawings([42, 43, 44], ['Ground floor plan', 'First floor plan', 'Roof plan'], supplemental)
+      },
+      {
+        title: 'Villa II',
+        pageNumber: 37,
+        renders: imageList([45], supplemental),
+        drawings: numberedDrawings([46, 48, 47], ['Ground floor plan', 'First floor plan', 'Roof plan'], supplemental)
+      },
+      {
+        title: 'Villa III',
+        pageNumber: 38,
+        renders: imageList([49], supplemental),
+        drawings: numberedDrawings([50, 51], ['First floor plan', 'Roof plan'], supplemental)
+      },
+      {
+        title: 'Villa IV',
+        pageNumber: 39,
+        renders: imageList([52], supplemental),
+        drawings: numberedDrawings([53, 54, 55], ['Ground floor plan', 'First floor plan', 'Roof plan'], supplemental)
+      }
+    ]
+  },
+  {
+    slug: 'bimmah-sinkhole-concept',
+    category: 'exterior',
+    order: 3,
+    title: 'Bimmah Sinkhole Concept',
+    location: 'Oman',
+    description:
+      'This visitor-experience concept frames Bimmah Sinkhole within a network of paths, shaded gathering areas, and carefully placed amenities. The landscape design works with the site’s natural character, guiding visitors between the sinkhole, planted park spaces, and places to pause and take in the setting.',
+    hero: null,
+    renders: [],
+    scenes: bimmahScenes,
+    sceneGallery: {
+      eyebrow: 'Landscape concept · Oman',
+      title: 'A visitor experience at Bimmah Sinkhole',
+      intro:
+        'Explore the concept through aerial views, park spaces, paths, and visitor-focused landscape scenes.'
+    },
+    drawings: []
+  },
 ];
