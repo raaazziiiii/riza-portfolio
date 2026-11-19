@@ -22,7 +22,14 @@ export default function SectionIntro({ section, projects, onOpenProject }) {
               </li>
             ))}
           </ol>
-          <DecorativeIllustration type={section.key === 'exterior' ? 'plant' : 'lamp'} />
+          {section.key === 'exterior' ? (
+            <>
+              <DecorativeIllustration type="plant" />
+              <DecorativeIllustration type="lamp" className="intro__decoration--mobile" />
+            </>
+          ) : (
+            <DecorativeIllustration type="lamp" />
+          )}
         </div>
         <Img src={section.image} alt={section.title} className="intro__image" />
       </div>

@@ -1,8 +1,8 @@
-export default function DecorativeIllustration({ type }) {
+export default function DecorativeIllustration({ type, className = '' }) {
   if (type === 'plant') {
     return (
       <svg
-        className="intro__decoration intro__decoration--plant"
+        className={`intro__decoration intro__decoration--plant ${className}`}
         viewBox="0 0 100 150"
         fill="none"
         aria-hidden="true"
@@ -18,7 +18,7 @@ export default function DecorativeIllustration({ type }) {
 
   return (
     <svg
-      className="intro__decoration intro__decoration--lamp"
+      className={`intro__decoration intro__decoration--lamp ${className}`}
       viewBox="0 0 100 160"
       fill="none"
       aria-hidden="true"

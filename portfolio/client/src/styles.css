@@ -1173,6 +1173,11 @@ html.intro-active { overflow: hidden; scrollbar-gutter: stable; }
     transform: none !important;
   }
   .intro__decoration { display: none; }
+  .intro__decoration--mobile {
+    display: block;
+    flex: 0 0 auto;
+    margin: auto 8% 0 auto;
+  }
   .profile__photo:hover { box-shadow: 0 0 0 1px var(--mauve); }
   .grid--renders figure:hover img,
   .scene-gallery__image-button:hover .scene-gallery__image,
