@@ -73,7 +73,27 @@ export default function Nav({ name, theme, onToggleTheme }) {
       <div className="nav__actions">
         <nav className="nav__desktop-links" aria-label="Sections">
           {links.map(([id, label]) => (
-            <a key={id} href={`#${id}`}>{label}</a>
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={(event) => {
+                if (
+                  window.matchMedia('(min-width: 701px) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches
+                ) {
+                  event.currentTarget.animate(
+                    [
+                      { transform: 'scale(1, 1)' },
+                      { transform: 'scale(1.14, 0.86)', offset: 0.35 },
+                      { transform: 'scale(0.96, 1.04)', offset: 0.68 },
+                      { transform: 'scale(1, 1)' }
+                    ],
+                    { duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)' }
+                  );
+                }
+              }}
+            >
+              {label}
+            </a>
           ))}
         </nav>
         <button

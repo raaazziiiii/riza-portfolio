@@ -255,9 +255,9 @@ export const PORTFOLIO_PROJECTS = [
     category: 'commercial',
     order: 7,
     title: 'Al Shati Plaza',
-    location: 'Ajman, UAE',
+    location: 'Oman',
     description:
-      'Al Shati Plaza brings retail, hospitality, and workplace spaces together in a contemporary commercial destination. A refined stone facade, generous glazing, and warm illuminated canopies give the building a welcoming street presence, while the interior corridor carries the same calm palette and considered detailing throughout.',
+      'Al Shati Plaza brings retail, hospitality, and workplace spaces together in a contemporary commercial destination in Oman. A refined stone facade, generous glazing, and warm illuminated canopies give the building a welcoming street presence, while the interior corridor carries the same calm palette and considered detailing throughout.',
     hero: '/images/al-shati-plaza/exterior-03.webp',
     renders: [
       '/images/al-shati-plaza/exterior-01.webp',
@@ -282,7 +282,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'residential-bahrain',
     category: 'residential',
-    order: 1,
+    order: 2,
     pageNumber: 18,
     title: 'Residential Design',
     location: 'Bahrain',
@@ -295,7 +295,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'residential-bahrain-2',
     category: 'residential',
-    order: 2,
+    order: 3,
     pageNumber: 22,
     title: 'Residential Design',
     location: 'Bahrain',
@@ -307,7 +307,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'residential-bahrain-3',
     category: 'residential',
-    order: 3,
+    order: 4,
     pageNumber: 23,
     title: 'Residential Design',
     location: 'Bahrain',
@@ -320,7 +320,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'residential-bahrain-4',
     category: 'residential',
-    order: 4,
+    order: 5,
     pageNumber: 25,
     title: 'Residential Design',
     location: 'Bahrain',
@@ -333,7 +333,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'residential-mangalore',
     category: 'residential',
-    order: 5,
+    order: 6,
     pageNumber: 28,
     title: 'Residential Design',
     location: 'Mangalore, India',
@@ -346,9 +346,9 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'sarooj-oasis',
     category: 'residential',
-    order: 6,
+    order: 1,
     title: 'Sarooj Oasis',
-    location: 'Residential Development',
+    location: 'Oman',
     description:
       'Sarooj Oasis is a residential development organized around a connected landscape of homes, pedestrian routes, and shared outdoor spaces. Aerial views reveal the masterplan, while the building and villa scenes show how contemporary architecture, planted areas, and welcoming public spaces come together across the community.',
     hero: additionalPortfolioImage('bird-view-02'),

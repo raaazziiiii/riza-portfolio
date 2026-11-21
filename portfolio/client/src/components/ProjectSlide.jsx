@@ -4,7 +4,7 @@ import { Rule } from './Profile.jsx';
 
 const RESIDENTIAL_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
-export default function ProjectSlide({ project, number, onOpen, isExpanded, onToggle }) {
+export default function ProjectSlide({ project, onOpen, isExpanded, onToggle, animationDelay }) {
   const [isSceneGalleryOpen, setIsSceneGalleryOpen] = useState(false);
   const romanNumeral = project.category === 'residential'
     ? RESIDENTIAL_NUMERALS[project.order - 1]
@@ -13,6 +13,11 @@ export default function ProjectSlide({ project, number, onOpen, isExpanded, onTo
   const drawingItems = project.drawings || [];
   const designSets = project.designSets || [];
   const sceneItems = project.scenes || [];
+  const previewImage = project.hero
+    || renderItems[0]?.src
+    || sceneItems[0]?.src
+    || designSets[0]?.renders?.[0]
+    || designSets[0]?.renderGroups?.[0]?.renders?.[0];
   const sceneGallery = project.sceneGallery || {
     eyebrow: 'Landscape study · Oman',
     title: 'A retreat shaped by the land',
@@ -20,20 +25,24 @@ export default function ProjectSlide({ project, number, onOpen, isExpanded, onTo
   };
 
   return (
-    <article className="project-entry" id={project.slug}>
+    <article className="project-entry" id={project.slug} style={{ animationDelay }}>
       <button
-        className={`project-card glass${romanNumeral ? ' project-card--residential' : ''}`}
+        className={`project-card glass${romanNumeral ? ' project-card--residential' : ''}${previewImage ? ' project-card--has-preview' : ''}`}
         type="button"
         aria-expanded={isExpanded}
         aria-controls={`${project.slug}-details`}
         onClick={onToggle}
       >
+        {previewImage && (
+          <span className="project-card__preview" aria-hidden="true">
+            <img src={previewImage} alt="" loading="lazy" />
+          </span>
+        )}
         {romanNumeral && <span className="project-card__numeral">{romanNumeral}</span>}
         <span className="project-card__copy">
           <span className="project-card__title">{project.title}</span>
           <span className="project-card__location">{project.location}</span>
         </span>
-        {number != null && <span className="project-card__number">{number}</span>}
         <span className="project-card__toggle" aria-hidden="true">{isExpanded ? '−' : '+'}</span>
       </button>
 
@@ -51,7 +60,6 @@ export default function ProjectSlide({ project, number, onOpen, isExpanded, onTo
               </h2>
               <p className="band__sub">{project.location}</p>
             </div>
-            {number != null && <span className="band__number">{number}</span>}
           </div>
 
           <div className="slide__body project">
@@ -152,7 +160,6 @@ export default function ProjectSlide({ project, number, onOpen, isExpanded, onTo
                   <section className="exterior-design-set" key={set.title}>
                     <h3 className="h-underline h-small">
                       {set.title}
-                      {set.pageNumber && <span className="exterior-design-set__page">Page {set.pageNumber}</span>}
                     </h3>
                     <div className="exterior-design-set__groups">
                       {renderGroups.map((group) => {

@@ -5,6 +5,7 @@ import Intro from './components/Intro.jsx';
 import Profile from './components/Profile.jsx';
 import SectionIntro from './components/SectionIntro.jsx';
 import ProjectSlide from './components/ProjectSlide.jsx';
+import ProjectCarousel from './components/ProjectCarousel.jsx';
 import VirtualToursSection from './components/VirtualToursSection.jsx';
 import Lightbox from './components/Lightbox.jsx';
 import useGlassLight from './hooks/useGlassLight.js';
@@ -17,7 +18,6 @@ const SECTIONS = [
     key: 'commercial',
     title: 'Selected Commercial Projects',
     contentsLabel: 'Commercial projects',
-    pageNumber: '3',
     image: SECTION_IMAGES.commercial,
     blurb: ''
   },
@@ -25,7 +25,6 @@ const SECTIONS = [
     key: 'residential',
     title: 'Residential Projects',
     contentsLabel: 'Residential projects',
-    pageNumber: '17',
     image: SECTION_IMAGES.residential,
     blurb:
       'A curated selection of 3D renderings that highlight the art of interior design through immersive, realistic visuals. This portfolio captures the essence of thoughtful design, blending aesthetics and functionality to bring unique spaces to life.'
@@ -34,7 +33,6 @@ const SECTIONS = [
     key: 'exterior',
     title: 'Exterior Design',
     contentsLabel: 'Exterior design',
-    pageNumber: '35',
     image: SECTION_IMAGES.exterior,
     blurb: ''
   }
@@ -79,7 +77,10 @@ export default function App() {
       <Nav
         name={profile.name}
         theme={theme}
-        onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+        onToggleTheme={() => {
+          setExpandedProjects(new Set());
+          setTheme((current) => current === 'dark' ? 'light' : 'dark');
+        }}
       />
       <Cover name={profile.name} title={profile.title} />
       <Intro theme={theme} />
@@ -98,23 +99,25 @@ export default function App() {
                 setExpandedProjects((current) => new Set(current).add(slug));
               }}
             />
-            {s.projects.map((p) => (
-              <ProjectSlide
-                key={p.slug}
-                project={p}
-                number={p.pageNumber}
-                isExpanded={expandedProjects.has(p.slug)}
-                onToggle={() => {
-                  setExpandedProjects((current) => {
-                    const next = new Set(current);
-                    if (next.has(p.slug)) next.delete(p.slug);
-                    else next.add(p.slug);
-                    return next;
-                  });
-                }}
-                onOpen={(items, index) => setBox({ items, index })}
-              />
-            ))}
+            <ProjectCarousel count={s.projects.length} label={s.title}>
+              {s.projects.map((p, index) => (
+                <ProjectSlide
+                  key={p.slug}
+                  project={p}
+                  isExpanded={expandedProjects.has(p.slug)}
+                  animationDelay={`${Math.min(index, 8) * 70}ms`}
+                  onToggle={() => {
+                    setExpandedProjects((current) => {
+                      const next = new Set(current);
+                      if (next.has(p.slug)) next.delete(p.slug);
+                      else next.add(p.slug);
+                      return next;
+                    });
+                  }}
+                  onOpen={(items, itemIndex) => setBox({ items, index: itemIndex })}
+                />
+              ))}
+            </ProjectCarousel>
             {s.key === 'commercial' && <VirtualToursSection tours={VIRTUAL_TOURS} />}
           </div>
         ))}

@@ -23,6 +23,7 @@ export function applyProfileUpdates(profile) {
   return {
     ...profile,
     photo: '/images/IMG_2765.PNG',
+    about: profile.about?.replace(/\b7\+\s*years\b/i, '9+ years'),
     skills,
     experience: [CURRENT_EXPERIENCE, ...experience]
   };
