@@ -1,13 +1,23 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Img from './Img.jsx';
 import { Rule } from './Profile.jsx';
 
-const RESIDENTIAL_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const RESIDENTIAL_NUMERALS = ['I', 'II', 'III', 'IV', 'V'];
 
 export default function ProjectSlide({ project, onOpen, isExpanded, onToggle, animationDelay }) {
   const [isSceneGalleryOpen, setIsSceneGalleryOpen] = useState(false);
-  const romanNumeral = project.category === 'residential'
-    ? RESIDENTIAL_NUMERALS[project.order - 1]
+  const [isTouchLayout, setIsTouchLayout] = useState(
+    () => window.matchMedia('(max-width: 700px), (pointer: coarse)').matches
+  );
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 700px), (pointer: coarse)');
+    const updateTouchLayout = (event) => setIsTouchLayout(event.matches);
+    media.addEventListener('change', updateTouchLayout);
+    return () => media.removeEventListener('change', updateTouchLayout);
+  }, []);
+
+  const romanNumeral = project.category === 'residential' && project.order > 1
+    ? RESIDENTIAL_NUMERALS[project.order - 2]
     : null;
   const renderItems = (project.renders || []).map((src) => ({ src, label: '' }));
   const drawingItems = project.drawings || [];
@@ -35,7 +45,7 @@ export default function ProjectSlide({ project, onOpen, isExpanded, onToggle, an
       >
         {previewImage && (
           <span className="project-card__preview" aria-hidden="true">
-            <img src={previewImage} alt="" loading="lazy" />
+            <img src={previewImage} alt="" loading="lazy" decoding="async" />
           </span>
         )}
         {romanNumeral && <span className="project-card__numeral">{romanNumeral}</span>}
@@ -52,11 +62,12 @@ export default function ProjectSlide({ project, onOpen, isExpanded, onToggle, an
         aria-hidden={!isExpanded}
       >
         <div className="project-details__inner">
+        {(!isTouchLayout || isExpanded) && (
         <div className={`project-expanded glass${sceneItems.length ? ' project-expanded--scenes' : ''}${designSets.length ? ' project-expanded--design-sets' : ''}`}>
           <div className="band">
             <div>
               <h2 className="band__title">
-                {project.title}{romanNumeral ? ` ${romanNumeral}` : ''}
+                {project.title}
               </h2>
               <p className="band__sub">{project.location}</p>
             </div>
@@ -183,7 +194,7 @@ export default function ProjectSlide({ project, onOpen, isExpanded, onToggle, an
                       })}
                       {set.drawings.length > 0 && (
                         <section className="project__group">
-                          <h4 className="h-underline h-small">Plans and drawings</h4>
+                          <h4 className="h-underline h-small">Floor plan</h4>
                           <div className="grid grid--drawings">
                             {set.drawings.map((item, index) => (
                               <figure className="glass" key={item.src}>
@@ -218,7 +229,7 @@ export default function ProjectSlide({ project, onOpen, isExpanded, onToggle, an
 
               {drawingItems.length > 0 && (
                 <section className="project__group">
-                  <h3 className="h-underline h-small">Plans and drawings</h3>
+                  <h3 className="h-underline h-small">Floor plan</h3>
                   <div className="grid grid--drawings">
                     {drawingItems.map((it, i) => (
                       <figure className="glass" key={it.src}>
@@ -245,7 +256,8 @@ export default function ProjectSlide({ project, onOpen, isExpanded, onToggle, an
             </div>
 
           </div>
-        </div>
+          </div>
+          )}
         </div>
       </div>
     </article>

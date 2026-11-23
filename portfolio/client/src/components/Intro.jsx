@@ -28,7 +28,6 @@ export default function Intro({ theme }) {
     }
     if (ONCE_PER_SESSION && sessionStorage.getItem('intro-seen')) return;
 
-    const backgroundColor = theme === 'dark' ? '#2b1a1c' : '#efe8dc';
     const introNameColor = theme === 'dark' ? '#F2E6D0' : '#5A1E2D';
     const html = document.documentElement;
     const timers = [];
@@ -38,7 +37,7 @@ export default function Intro({ theme }) {
 
     const overlay = document.createElement('div');
     overlay.className = 'intro-overlay';
-    overlay.style.background = backgroundColor;
+    overlay.style.background = 'var(--page-bg)';
 
     const fly = document.createElement('div');
     fly.className = 'intro-name';
@@ -71,19 +70,21 @@ export default function Intro({ theme }) {
 
     const run = async () => {
       if (document.fonts?.ready) await document.fonts.ready;
-      await document.fonts.load('400 24px "Poiret One"');
       if (cancelled || closed) return;
 
       const targetStyle = getComputedStyle(target);
+      await document.fonts.load(`${targetStyle.fontWeight} ${targetStyle.fontSize} ${targetStyle.fontFamily}`);
+      if (cancelled || closed) return;
+
       const text = target.textContent.trim();
       Object.assign(fly.style, {
-        fontFamily: "'Poiret One', cursive",
+        fontFamily: targetStyle.fontFamily,
         fontSize: targetStyle.fontSize,
-        fontStyle: 'normal',
-        fontWeight: '400',
-        letterSpacing: '0.08em',
-        textTransform: 'none',
-        lineHeight: '1.12',
+        fontStyle: targetStyle.fontStyle,
+        fontWeight: targetStyle.fontWeight,
+        letterSpacing: targetStyle.letterSpacing,
+        textTransform: targetStyle.textTransform,
+        lineHeight: targetStyle.lineHeight,
         color: introNameColor
       });
 

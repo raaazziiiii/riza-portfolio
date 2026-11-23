@@ -16,15 +16,15 @@ const API = import.meta.env.PROD ? 'https://riza-portfolio.onrender.com' : '';
 const SECTIONS = [
   {
     key: 'commercial',
-    title: 'Selected Commercial Projects',
+    title: 'Commercial Project',
     contentsLabel: 'Commercial projects',
     image: SECTION_IMAGES.commercial,
     blurb: ''
   },
   {
     key: 'residential',
-    title: 'Residential Projects',
-    contentsLabel: 'Residential projects',
+    title: 'Residential Design',
+    contentsLabel: 'Residential design',
     image: SECTION_IMAGES.residential,
     blurb:
       'A curated selection of 3D renderings that highlight the art of interior design through immersive, realistic visuals. This portfolio captures the essence of thoughtful design, blending aesthetics and functionality to bring unique spaces to life.'
@@ -99,7 +99,24 @@ export default function App() {
                 setExpandedProjects((current) => new Set(current).add(slug));
               }}
             />
-            <ProjectCarousel count={s.projects.length} label={s.title}>
+            <ProjectCarousel
+              count={s.projects.length}
+              label={s.title}
+              onActiveChange={(index, previousIndex) => {
+                const previousProject = s.projects[previousIndex];
+                const nextProject = s.projects[index];
+                if (!previousProject || !nextProject) return;
+
+                setExpandedProjects((current) => {
+                  if (!current.has(previousProject.slug) || previousProject.slug === nextProject.slug) return current;
+
+                  const next = new Set(current);
+                  next.delete(previousProject.slug);
+                  next.add(nextProject.slug);
+                  return next;
+                });
+              }}
+            >
               {s.projects.map((p, index) => (
                 <ProjectSlide
                   key={p.slug}

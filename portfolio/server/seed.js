@@ -12,11 +12,10 @@ const profile = applyProfileUpdates({
   title: 'Interior Designer',
   summary:
     "I am a skilled and creative interior designer specializing in commercial, residential & exterior design. With a passion for transforming spaces, I focus on blending functionality with aesthetic appeal to create environments that are not only visually striking but also practical and tailored to the client's needs. From dynamic commercial spaces to inviting residential interiors & striking exterior designs, I bring a thoughtful approach to each project, ensuring every detail is considered and every space is optimized. My work is driven by a commitment to quality, innovation and a deep understanding of design principles that enhance both form & function.",
-  about:
-    'With 9+ years of experience in interior design, I specialize in 3D modeling, rendering & 2D sketches. I create functional, visually engaging spaces for both residential & commercial projects, delivering designs that meet client needs with creativity & precision.',
+  about: 'I’m a creative and passionate interior designer specializing in commercial, residential, and exterior design. With 9+ years of experience in interior design and exterior design, I enjoy transforming spaces into environments that are not only visually appealing but also functional, balanced, and full of character.\n\nMy approach to design is driven by creativity, attention to detail, and a genuine understanding of how a space should look, feel, and function. I love exploring materials, textures, colours, and concepts to bring each project to life while reflecting the client\'s vision and individual needs.\n\nFor me, great design is about creating spaces with purpose, personality, and a lasting impression.',
   photo: '/images/IMG_2765.PNG',
-  contact: { email: 'riza.deen2010@gmail.com', whatsapp: '+968 76438968', location: 'Muscat, Oman' },
-  skills: ['AutoCAD', '3Ds Max', 'Sketchup', 'V-ray', 'Corona Renderer', 'Enscape', 'Lumion (Basic)', 'Photoshop (Basic)'],
+  contact: { email: 'riza.deen2010@gmail.com', whatsapp: '+968 75158438', location: 'Muscat, Oman' },
+  skills: ['AutoCAD', '3ds Max', 'SketchUp', 'Corona', 'Vray', 'D5 renderer', 'Twin motion', 'Lumion (basic)', 'Photoshop (basic)'],
   experience: [
     { company: 'Smart Homes', place: 'Seef, Bahrain', period: 'Apr 2024 - Jan 2025' },
     { company: 'Japan Interiors', place: 'Manama, Bahrain', period: 'Jan 2023 - Mar 2024' },

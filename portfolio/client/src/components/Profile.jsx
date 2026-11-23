@@ -34,6 +34,7 @@ export default function Profile({ profile, sections }) {
             <Img src={photo} alt={name} className="profile__photo" />
             <h2 className="profile__name pop-text">{name}</h2>
             <p className="profile__title">{title}</p>
+            <h3 className="h-underline h-small">About Me</h3>
             <p className="profile__about">{about}</p>
             <Rule />
             <h3 className="h-underline h-small" id="contact">Contact</h3>

@@ -82,8 +82,7 @@ const numberedDrawings = (numbers, labels, getAsset = asset) =>
 
 export const SECTION_IMAGES = {
   commercial: asset(1),
-  residential: asset(58),
-  exterior: supplemental(45)
+  residential: asset(58)
 };
 
 export const COVER_IMAGE = asset(61);
@@ -94,6 +93,12 @@ export const VIRTUAL_TOURS = [
     title: 'Buraimi Island Restaurant',
     poster: '/images/tours/buraimi-island-restaurant.jpg',
     url: 'https://kuula.co/share/collection/7M40S?logo=0&info=0&fs=1&vr=0&sd=1&gyro=0&initload=1&thumbs=1'
+  },
+  {
+    slug: 'dream-villa',
+    title: 'Dream Villa',
+    poster: '/images/tours/dream-villa.jpg',
+    url: 'https://kuula.co/share/collection/71F5S?logo=0&info=0&fs=1&vr=0&sd=1&gyro=0&initload=1&thumbs=1'
   },
   {
     slug: 'al-adel-mosque',
@@ -108,12 +113,6 @@ export const VIRTUAL_TOURS = [
     url: 'https://kuula.co/share/collection/7DGqf?logo=0&info=0&fs=1&vr=0&sd=1&gyro=0&initload=1&thumbs=1'
   },
   {
-    slug: 'dream-villa',
-    title: 'Dream Villa',
-    poster: '/images/tours/dream-villa.jpg',
-    url: 'https://kuula.co/share/collection/71F5S?logo=0&info=0&fs=1&vr=0&sd=1&gyro=0&initload=1&thumbs=1'
-  },
-  {
     slug: 'jebel-akhdar-farm-house',
     title: 'Jebel Akhdar Farm House',
     poster: '/images/tours/jebel-akhdar-farm-house.jpg',
@@ -125,7 +124,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'yateem-optician-marassi',
     category: 'commercial',
-    order: 1,
+    order: 4,
     pageNumber: 4,
     title: 'Yateem Optician',
     location: 'Marassi Galleria Mall, Bahrain',
@@ -143,7 +142,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'perfumista-aloud',
     category: 'commercial',
-    order: 2,
+    order: 5,
     pageNumber: 6,
     title: "Perfumista Al'Oud",
     location: 'Marassi Galleria Mall, Bahrain',
@@ -169,7 +168,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'bushaqer-real-estate',
     category: 'commercial',
-    order: 3,
+    order: 6,
     pageNumber: 9,
     title: 'Bushaqer Real Estate',
     location: 'Manama, Bahrain',
@@ -182,7 +181,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'grnata-real-estate',
     category: 'commercial',
-    order: 4,
+    order: 7,
     pageNumber: 11,
     title: 'Grnata',
     location: 'Amwaj, Bahrain',
@@ -207,7 +206,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'yateem-optician-al-sayah',
     category: 'commercial',
-    order: 5,
+    order: 8,
     pageNumber: 14,
     title: 'Yateem Optician',
     location: 'Al Sayah Square, Bahrain',
@@ -233,7 +232,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'u-capital',
     category: 'commercial',
-    order: 6,
+    order: 1,
     pageNumber: 16,
     title: 'U Capital',
     location: 'Corporate Office',
@@ -253,7 +252,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'al-shati-plaza',
     category: 'commercial',
-    order: 7,
+    order: 2,
     title: 'Al Shati Plaza',
     location: 'Oman',
     description:
@@ -270,7 +269,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'fun-zone-marsa-ajman',
     category: 'commercial',
-    order: 8,
+    order: 3,
     title: 'Fun Zone',
     location: 'Marsa Ajman',
     description:
@@ -284,7 +283,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'residential',
     order: 2,
     pageNumber: 18,
-    title: 'Residential Design',
+    title: 'Villa 01 Interior',
     location: 'Bahrain',
     description:
       'This residential interior design embraces a serene and minimalist aesthetic, featuring a soothing palette of white and beige tones. The clean, uncluttered spaces promote relaxation and calm, with soft textures and subtle accents enhancing the simplicity of the design. Light wood elements and natural materials complement the neutral hues, creating a harmonious atmosphere that feels both timeless and inviting. Perfect for those who appreciate quiet elegance and functional beauty.',
@@ -297,7 +296,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'residential',
     order: 3,
     pageNumber: 22,
-    title: 'Residential Design',
+    title: 'Villa 02 Interior',
     location: 'Bahrain',
     description: '',
     hero: asset(87),
@@ -309,7 +308,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'residential',
     order: 4,
     pageNumber: 23,
-    title: 'Residential Design',
+    title: 'Villa 03 Interior',
     location: 'Bahrain',
     description:
       'This residential interior design combines warm beige and brown tones with pops of calming blue, creating a harmonious and inviting atmosphere. The neutral palette of beige and brown fosters a sense of comfort and elegance, while the blue accents introduce a refreshing touch of tranquility. The design strikes the perfect balance between warmth and serenity, offering a cozy yet stylish space for relaxation and everyday living.',
@@ -322,7 +321,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'residential',
     order: 5,
     pageNumber: 25,
-    title: 'Residential Design',
+    title: 'Villa 04 Interior',
     location: 'Bahrain',
     description:
       'This interior design features a serene blend of white and beige tones, creating a clean and timeless backdrop. The neutral palette is complemented by a pop of green or blue, adding a refreshing touch of color and vibrancy. The combination of soft hues with bold accents brings balance, creating a space that is both calming and dynamic.',
@@ -335,7 +334,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'residential',
     order: 6,
     pageNumber: 28,
-    title: 'Residential Design',
+    title: 'Villa 05 Interior',
     location: 'Mangalore, India',
     description:
       'Neoclassical interior design blends timeless elegance with modern sophistication, featuring grand architectural details, refined symmetry, and luxurious materials. Warm lighting enhances the ambiance, casting a soft glow on intricate moldings, rich textures, and classic furnishings. This fusion of classical charm and contemporary comfort creates an inviting, opulent space with a cozy yet regal atmosphere.',
@@ -396,7 +395,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'exterior-design-bahrain',
     category: 'exterior',
-    order: 2,
+    order: 3,
     pageNumber: 36,
     title: 'Exterior Design',
     location: 'Bahrain',
@@ -435,7 +434,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     slug: 'bimmah-sinkhole-concept',
     category: 'exterior',
-    order: 3,
+    order: 2,
     title: 'Bimmah Sinkhole Concept',
     location: 'Oman',
     description:

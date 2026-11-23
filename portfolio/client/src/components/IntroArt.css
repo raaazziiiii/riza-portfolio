@@ -1,5 +1,5 @@
 .ia {
-  --ia-bg: #efe8dc;
+  --ia-bg: var(--page-bg);
   --ia-fill: #ddd0bd;
   --ia-line: #b08a52;
   position: fixed;

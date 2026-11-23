@@ -52,7 +52,7 @@ html.floor-plan-reveal .floor-plan-bg__drawing > :nth-child(9) { animation-delay
 }
 
 :root[data-theme='light'] .floor-plan-bg {
-  background-color: #efe5d3;
+  background-color: var(--page-bg);
   --floor-plan-flute: rgba(169, 78, 71, .09);
   --floor-plan-line: #8d554d;
 }

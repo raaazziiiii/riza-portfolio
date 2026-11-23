@@ -7,7 +7,7 @@ export default function SectionIntro({ section, projects, onOpenProject }) {
       <div className="band">
         <h2 className="band__title band__title--underline">{section.title}</h2>
       </div>
-      <div className="slide__body intro">
+      <div className={`slide__body intro${section.image ? '' : ' intro--text-only'}`}>
         <div className="intro__projects">
           {section.blurb && <p className="intro__blurb">{section.blurb}</p>}
           <ol className="intro__list">
@@ -21,7 +21,7 @@ export default function SectionIntro({ section, projects, onOpenProject }) {
             ))}
           </ol>
         </div>
-        <Img src={section.image} alt={section.title} className="intro__image" />
+        {section.image && <Img src={section.image} alt={section.title} className="intro__image" />}
       </div>
     </section>
   );
