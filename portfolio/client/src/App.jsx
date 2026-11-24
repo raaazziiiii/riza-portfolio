@@ -22,7 +22,7 @@ const FEATURED_SECTION = {
   key: 'featured-projects',
   title: 'Featured Projects',
   contentsLabel: 'Featured Projects',
-  blurb: 'A selection of highlighted residential and landscape concepts.'
+  blurb: 'A curated collection of residential, landscape, and hospitality concepts shaped by place and experience.'
 };
 const SECTIONS = [
   {
@@ -76,9 +76,25 @@ export default function App() {
       .map((slug) => PORTFOLIO_PROJECTS.find((project) => project.slug === slug))
       .filter(Boolean);
     const featuredSlugs = new Set(FEATURED_PROJECT_SLUGS);
+    const projects = PORTFOLIO_PROJECTS.flatMap((project) => {
+      if (project.slug !== 'exterior-design-bahrain') return [project];
+
+      const numerals = ['I', 'II', 'III', 'IV'];
+      return project.designSets.map((villa, index) => ({
+        ...project,
+        slug: `exterior-villa-${numerals[index].toLowerCase()}-bahrain`,
+        order: project.order + index,
+        pageNumber: villa.pageNumber,
+        title: villa.title,
+        cardNumeral: numerals[index],
+        renders: villa.renders,
+        drawings: villa.drawings,
+        designSets: []
+      }));
+    });
     const sections = SECTIONS.map((section) => ({
       ...section,
-      projects: PORTFOLIO_PROJECTS
+      projects: projects
         .filter((project) => project.category === section.key && !featuredSlugs.has(project.slug))
         .sort((a, b) => a.order - b.order)
     })).filter((section) => section.projects.length);
@@ -106,8 +122,15 @@ export default function App() {
           profile={profile}
           sections={[FEATURED_SECTION, { key: 'virtual-tours', contentsLabel: '360° Virtual Tours' }, ...sections]}
         />
+        <SectionIntro
+          section={{ ...FEATURED_SECTION, image: featuredProjects[0]?.hero }}
+          projects={featuredProjects}
+          imageDesktopOnly
+          onOpenProject={(slug) => {
+            setExpandedProjects((current) => new Set(current).add(slug));
+          }}
+        />
         <ProjectCarousel
-          id={FEATURED_SECTION.key}
           count={featuredProjects.length}
           label={FEATURED_SECTION.title}
           onActiveChange={(index, previousIndex) => {
@@ -147,8 +170,12 @@ export default function App() {
         {sections.map((s) => (
           <div key={s.key}>
             <SectionIntro
-              section={s}
+              section={{
+                ...s,
+                image: s.key === 'exterior' ? s.projects[0]?.renders?.[0] : s.image
+              }}
               projects={s.projects}
+              imageDesktopOnly={s.key === 'exterior'}
               onOpenProject={(slug) => {
                 setExpandedProjects((current) => new Set(current).add(slug));
               }}

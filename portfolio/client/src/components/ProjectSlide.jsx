@@ -16,9 +16,11 @@ export default function ProjectSlide({ project, onOpen, isExpanded, onToggle, an
     return () => media.removeEventListener('change', updateTouchLayout);
   }, []);
 
-  const romanNumeral = project.category === 'residential' && project.order > 1
-    ? RESIDENTIAL_NUMERALS[project.order - 2]
-    : null;
+  const romanNumeral = project.cardNumeral || (
+    project.category === 'residential' && project.order > 1
+      ? RESIDENTIAL_NUMERALS[project.order - 2]
+      : null
+  );
   const renderItems = (project.renders || []).map((src) => ({ src, label: '' }));
   const drawingItems = project.drawings || [];
   const designSets = project.designSets || [];
