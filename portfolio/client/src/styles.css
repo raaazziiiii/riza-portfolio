@@ -189,6 +189,8 @@ button { font: inherit; cursor: pointer; }
 main { padding: 6vh 4vw 8vh; }
 .slide {
   max-width: var(--max); margin: 0 auto 6vh;
+  overflow: hidden;
+  border-radius: 18px;
   background: var(--white); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6);
   transition: background-color .3s ease;
 }
@@ -1134,79 +1136,35 @@ html.intro-active { overflow: hidden; scrollbar-gutter: stable; }
   .project-card__numeral { width: 40px; height: 40px; flex-basis: 40px; font-size: 1rem; }
   .project-card__toggle { width: 28px; height: 28px; flex: 0 0 28px; }
   .project-carousel__track {
-    position: relative;
-    display: grid;
+    display: flex;
+    align-items: flex-start;
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
     margin: 0;
-    padding: 8px 0 82px;
-    overflow: visible;
+    height: auto;
+    min-height: 0;
+    padding: 8px 7% 12px;
+    gap: 14px;
+    overflow-x: auto;
     overflow-anchor: none;
-    touch-action: pan-y pinch-zoom;
-    perspective: 900px;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 7%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
+  .project-carousel__track::-webkit-scrollbar { display: none; }
   .project-carousel__slide {
-    position: absolute;
-    inset: 8px 0 auto;
+    flex: 0 0 86%;
+    align-self: flex-start;
     display: block;
-    width: min(88%, 460px);
+    height: auto;
+    width: min(86%, 460px);
     min-width: 0;
-    margin: 0 auto;
-    opacity: 0;
-    pointer-events: none;
+    scroll-snap-align: center;
   }
   .project-carousel .project-entry { animation: none; }
-  .project-carousel__slide[data-stack-position='0'] {
-    position: relative;
-    inset: auto;
-    grid-area: 1 / 1;
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .project-carousel__slide[data-stack-position='1'] {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .project-carousel__slide[data-stack-position='2'] {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .project-carousel__slide[data-stack-position='0'] .project-card.glass,
-  .project-carousel__slide[data-stack-position='1'] .project-card.glass,
-  .project-carousel__slide[data-stack-position='2'] .project-card.glass {
-    z-index: var(--deck-layer);
-    opacity: 1;
-    transform:
-      translate3d(calc(var(--deck-drag-x, 0px) + var(--deck-offset-x, 0px)), var(--deck-offset-y, 0px), 0)
-      rotate(var(--deck-rotate, 0deg))
-      scale(var(--deck-scale, 1));
-    transform-origin: center top;
-    transition: transform .32s cubic-bezier(.22,.75,.22,1), opacity .24s ease;
-  }
-  .project-carousel__slide[data-stack-position='1'] .project-card.glass {
-    --deck-offset-x: 8px;
-    --deck-offset-y: 38px;
-    --deck-scale: .96;
-  }
-  .project-carousel__slide[data-stack-position='2'] .project-card.glass {
-    --deck-offset-x: -8px;
-    --deck-offset-y: 70px;
-    --deck-scale: .92;
-  }
-  .project-carousel__slide.is-dragging .project-card.glass {
-    transition: none;
-    will-change: transform;
-  }
-  .project-carousel__slide.is-exiting {
-    pointer-events: none;
-  }
-  .project-carousel__slide.is-exiting .project-card.glass {
-    transform: translate3d(var(--deck-drag-x), 0, 0) rotate(-8deg);
-    opacity: 0;
-    transition: transform .22s ease-out, opacity .22s ease-out;
-    will-change: transform;
-  }
   .project-carousel .project-entry { width: 100%; max-width: none; margin: 0; }
   .project-carousel__slide .project-card.glass {
     -webkit-backdrop-filter: none;
@@ -1216,6 +1174,14 @@ html.intro-active { overflow: hidden; scrollbar-gutter: stable; }
     transition: none;
     overflow-anchor: none;
   }
+  .project-carousel .project-details:not(.project-details--expanded) {
+    display: none;
+  }
+  .project-carousel .project-expanded.glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .project-carousel .project-expanded.glass::before { display: none; }
   .project-card--has-preview {
     min-height: clamp(240px, 72vw, 320px);
     align-items: flex-end;
