@@ -1,11 +1,11 @@
 import Img from './Img.jsx';
 
 export default function Profile({ profile, sections }) {
-  const { name, title, about, summary, photo, contact, skills, experience, education } = profile;
+  const { name, title, about, photo, contact, skills, experience, education } = profile;
 
   return (
     <>
-      {/* Contents + professional summary (like pages 1) */}
+      {/* Contents */}
       <section className="slide slide--paper glass" id="contents">
         <div className="slide__body contents">
           <div>
@@ -18,11 +18,6 @@ export default function Profile({ profile, sections }) {
                 </li>
               ))}
             </ol>
-          </div>
-          <div>
-            <h2 className="h-underline">Professional summary</h2>
-            <p className="summary">{summary}</p>
-            <Rule />
           </div>
         </div>
       </section>
